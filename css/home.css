@@ -15,7 +15,7 @@
 }
 .mark span { display: inline-block; }
 
-/* Stand-ins for photos of Rihan's own things. They perch on the top edge of the letters and never cover them. */
+/* Flat drawings of Rihan's own things. They overlap letter edges, never the strokes that identify a letter. */
 .sticker {
   position: absolute;
   height: auto;
@@ -160,4 +160,15 @@
   .skills div { grid-template-columns: 1fr; gap: 2px; }
   .off { margin-inline: calc(-1 * var(--edge)); padding: var(--s5) var(--edge); }
   .fixtures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Motion (js/motion.js). Hidden only until the script takes over; page-head script removes this after 3 s if it never loads. */
+.motion .sticker { opacity: 0; }
+.strike { text-decoration: none; background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / 0 2px; transition: background-size 0.25s ease-out; }
+.is-struck { background-size: 100% 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .case__go span { display: inline-block; transition: transform 0.2s ease-out; }
+  .case:hover .case__go span, .case__go:focus-visible span { transform: translateX(6px); }
+  .case h3 { transition: transform 0.2s ease-out; }
+  .case:hover h3 { transform: translateX(4px); }
 }
