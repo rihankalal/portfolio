@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://rihankalal.github.io/portfolio/work/phishing.html">
   <meta property="og:title" content="Phishing detector · Rihan Kalal">
   <meta property="og:description" content="An earlier project: a Chrome extension that scores each page with URL features and a BERT model and warns about phishing.">
-  <meta property="og:image" content="https://rihankalal.github.io/portfolio/assets/img/og.png">
+  <meta property="og:image" content="https://rihankalal.github.io/portfolio/assets/img/og-phishing.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -74,6 +74,11 @@
           <h2 class="kicker">The approach</h2>
           <p>A background script in the extension captures each URL and sends it to a <code>/predict</code> endpoint. The model looks at URL features such as length, special characters and domain trust, and a BERT model reads the page text. The verdict comes back as a phishing or safe label, and the popup shows an alert if needed.</p>
           <p>Users can flag a site the model missed. Those reports go to a <code>/report</code> endpoint and are logged so the model can be retrained on new examples.</p>
+        </section>
+        <section>
+          <h2 class="kicker">Where it stands</h2>
+          <p>This was my first full ML build, and it is an early project. It works end to end, but I never measured its accuracy on a labelled test set, so there is no score on this page.</p>
+          <p>If I picked it up again, the first job would be a labelled set of phishing and safe URLs, and precision and recall measured on it before changing anything else.</p>
         </section>
       </div>
 

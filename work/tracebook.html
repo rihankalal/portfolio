@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tracebook: error tracking that remembers past fixes · Rihan Kalal</title>
-  <meta name="description" content="A self-hosted error tracker with a memory. Hybrid keyword and vector search raised hit rate at 3 from 92% to 100% on 40 queries, and it declined all 10 queries with no good match.">
+  <meta name="description" content="A self-hosted error tracker with a memory. Hybrid keyword and vector search raised hit rate at 3 from 92% to 100% on 50 queries: 40 with a known fix, 10 with none, and it declined all 10.">
   <meta name="theme-color" content="#0f3d2e">
   <link rel="canonical" href="https://rihankalal.github.io/portfolio/work/tracebook.html">
 
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://rihankalal.github.io/portfolio/work/tracebook.html">
   <meta property="og:title" content="Tracebook · Rihan Kalal">
-  <meta property="og:description" content="A self-hosted error tracker with a memory. Hybrid keyword and vector search raised hit rate at 3 from 92% to 100% on 40 queries, and it declined all 10 queries with no good match.">
-  <meta property="og:image" content="https://rihankalal.github.io/portfolio/assets/img/og.png">
+  <meta property="og:description" content="A self-hosted error tracker with a memory. Hybrid keyword and vector search raised hit rate at 3 from 92% to 100% on 50 queries: 40 with a known fix, 10 with none, and it declined all 10.">
+  <meta property="og:image" content="https://rihankalal.github.io/portfolio/assets/img/og-tracebook.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -62,7 +62,7 @@
       <dl class="study__meta">
           <div><dt>Role</dt><dd>Solo project: design, backend, retrieval, evaluation, dashboard and DevOps</dd></div>
           <div><dt>Built with</dt><dd>Python, FastAPI, PostgreSQL with pgvector, sentence-transformers, Ollama, Streamlit, Docker Compose, GitHub Actions</dd></div>
-          <div><dt>Tested on</dt><dd>50 search queries against 50 seed tickets (40 with a correct ticket, 10 with none) and 30 labelled traceback pairs</dd></div>
+          <div><dt>Tested on</dt><dd>50 queries: 40 with a known fix, 10 with none, against 50 seed tickets; and 30 labelled traceback pairs</dd></div>
           <div><dt>Runs</dt><dd>Locally with docker compose up. Not deployed.</dd></div>
       </dl>
 
@@ -96,12 +96,12 @@
             <div class="compare__side compare__side--before">
               <span class="kicker">Keyword search only</span>
               <span class="compare__value" data-before>92%</span>
-              <span class="compare__label" data-label>of 40 queries had the right ticket in the top 3</span>
+              <span class="compare__label" data-label>of the 40 queries with a known fix had it in the top 3</span>
             </div>
             <div class="compare__side compare__side--after">
               <span class="kicker">Hybrid search</span>
               <span class="compare__value" data-after>100%</span>
-              <span class="compare__label" data-label>of 40 queries had the right ticket in the top 3</span>
+              <span class="compare__label" data-label>of the 40 queries with a known fix had it in the top 3</span>
             </div>
             <span class="compare__handle" aria-hidden="true"></span>
             <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="Slide to compare keyword search with hybrid search">

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rihankalal.github.io/portfolio/sitemap.xml

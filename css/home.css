@@ -148,8 +148,8 @@
   .mark span { display: block; }
   .sticker--lap  { left: 14%; top: -50%; width: 40%; transform: rotate(-4deg); }
   .sticker--pad  { left: 60%; top: -44%; width: 36%; transform: rotate(9deg); }
-  .sticker--ball { left: 84%; top: 30%;  width: 14%; }
-  .sticker--foot { left: 86%; top: 64%;  width: 13%; }
+  .sticker--ball { left: 87%; top: 28%;  width: 12.5%; }
+  .sticker--foot { left: 88%; top: 66%;  width: 12%; }
   .hero__low { margin-top: var(--s5); }
   .lede { font-size: 2.125rem; }
   .hero__more p { font-size: 1.0625rem; }
@@ -162,7 +162,7 @@
   .fixtures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* Motion (js/motion.js). Hidden only until the script takes over; page-head script removes this after 3 s if it never loads. */
+/* Motion (js/motion.js). Hidden only until the script takes over; page-head script removes this after 1.5 s if it never loads. */
 .motion .sticker { opacity: 0; }
 .strike { text-decoration: none; background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / 0 2px; transition: background-size 0.25s ease-out; }
 .is-struck { background-size: 100% 2px; }
