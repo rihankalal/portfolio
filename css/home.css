@@ -54,7 +54,7 @@
 .hero__actions .mono { font-size: 0.9375rem; }
 
 /* ---------- Work list ---------- */
-.work { padding: var(--s10) var(--edge) var(--s12); border-top: 1px solid var(--rule); }
+.work { padding: var(--s10) var(--edge) var(--s12); }
 .section-title {
   font-size: clamp(2.25rem, 5vw, 4rem);
   font-weight: 800;
@@ -203,3 +203,48 @@ button.sticker:focus-visible { outline: 3px solid var(--lime); outline-offset: 6
 }
 /* The one exception to the palette: a thin blaugrana stripe on the Barça card. */
 .sticker-card--barca { padding-top: 18px; background: repeating-linear-gradient(90deg, #004d98 0 18px, #a50044 18px 36px) top / 100% 6px no-repeat, var(--chalk); }
+
+/* The offer, in one line near the top. */
+.hero__more .offer { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 0.9375rem; font-weight: 600; color: var(--chalk); }
+.offer__dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--lime); }
+
+/* The one crack: the rule between the hero and the work breaks once. */
+.crack { display: flex; align-items: center; padding-inline: var(--edge); }
+.crack::before, .crack::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+.crack svg { flex: none; overflow: visible; }
+.crack path { fill: none; stroke: var(--lime); stroke-width: 1.5; stroke-linejoin: miter; }
+.crack::before { margin-right: -1px; } .crack::after { margin-left: -1px; }
+
+/* Outside proof: the one full-bleed light band. */
+.proof-band {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s6); align-items: center;
+  padding: var(--s8) var(--edge); background: var(--chalk); color: var(--pitch);
+}
+.proof-band .kicker { color: #2f4a3d; }
+.proof-band__quote { margin: var(--s1) 0 var(--s2); font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 800; font-variation-settings: "opsz" 96; line-height: 0.95; letter-spacing: -0.01em; }
+.proof-band__text > p:not(.proof-band__quote) { max-width: 40ch; font-size: 1.125rem; }
+.proof-band__links { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); margin-top: var(--s3); font-family: var(--mono); font-size: 0.875rem; font-weight: 600; }
+.proof-band__links a { color: var(--pitch); }
+.proof-band__shot { display: block; border: 2px solid var(--pitch); transform: rotate(1.2deg); }
+.proof-band__shot img { display: block; width: 100%; height: auto; }
+
+/* About: a real photo with a real ticket pinned to it. */
+.about__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s6); align-items: center; }
+.portrait { position: relative; width: clamp(200px, 19vw, 260px); margin-right: var(--s3); }
+.portrait img { display: block; width: 100%; height: auto; border: 3px solid var(--chalk); transform: rotate(-2deg); }
+.portrait__ticket {
+  position: absolute; left: -22%; bottom: -10%; width: 78%;
+  display: grid; gap: 2px; padding: 10px 12px; background: var(--chalk); color: var(--pitch);
+  border: 2px solid var(--pitch); box-shadow: 0 0 0 2px var(--chalk); transform: rotate(4deg);
+  font-family: var(--mono); font-size: 0.75rem; font-weight: 600; line-height: 1.35;
+}
+.portrait__ticket b { font-family: var(--display); font-size: 0.9375rem; font-weight: 800; line-height: 1.2; }
+@media (max-width: 860px) {
+  .proof-band { grid-template-columns: 1fr; gap: var(--s4); }
+  .proof-band__shot { transform: none; }
+}
+@media (max-width: 560px) {
+  .about__head { grid-template-columns: 1fr; }
+  .portrait { width: 62%; margin: var(--s3) 0 var(--s4) 22%; }
+  .proof-band { padding-block: var(--s6); }
+}

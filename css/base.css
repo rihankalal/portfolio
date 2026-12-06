@@ -30,7 +30,7 @@ html { scroll-behavior: smooth; scroll-padding-top: var(--s3); }
 
 body {
   margin: 0;
-  background: var(--pitch);
+  background: url("../assets/img/grain.png") repeat, var(--pitch);
   color: var(--chalk);
   font: 400 1.0625rem/1.6 var(--display);
   font-variation-settings: "opsz" 14;

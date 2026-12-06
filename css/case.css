@@ -63,3 +63,4 @@
   .study__nav { flex-direction: column; }
   .study__nav .next { margin-left: 0; text-align: left; }
 }
+.study__more { margin-top: var(--s3); font-family: var(--mono); font-size: 0.875rem; font-weight: 600; }
