@@ -189,8 +189,12 @@ button.sticker:focus-visible { outline: 3px solid var(--lime); outline-offset: 6
 .sticker-card[hidden] { display: none; }
 .sticker-card .kicker { color: #2f4a3d; }
 .sticker-card b { font-size: 1.75rem; font-weight: 800; font-variation-settings: "opsz" 96; line-height: 1.05; }
-.sticker-card span:last-child { font-size: 1rem; line-height: 1.35; }
+.sticker-card b + span { font-size: 1rem; line-height: 1.35; }
+.sticker-card__fav { margin-top: var(--s1); padding-top: var(--s1); border-top: 1px solid #c3d1c6; font-family: var(--mono); font-size: 0.875rem; font-weight: 600; color: #2f4a3d; }
+.sticker-card__fav strong { display: block; font-family: var(--display); font-size: 1.25rem; font-weight: 800; color: var(--pitch); }
 @media (prefers-reduced-motion: no-preference) {
   .sticker-card { animation: card-flip 0.2s ease-out; }
   @keyframes card-flip { from { opacity: 0; transform: perspective(600px) rotateX(-70deg); } }
 }
+/* The one exception to the palette: a thin blaugrana stripe on the Barça card. */
+.sticker-card--barca { padding-top: 18px; background: repeating-linear-gradient(90deg, #004d98 0 18px, #a50044 18px 36px) top / 100% 6px no-repeat, var(--chalk); }
