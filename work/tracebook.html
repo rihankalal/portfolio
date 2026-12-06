@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tracebook: the right past fix in the top 3, every time · Rihan Kalal</title>
+  <meta name="description" content="Error tracking with incident memory. Hybrid keyword and vector search raised the right-fix-in-top-3 rate from 92% to 100% on 50 test queries.">
+  <meta name="theme-color" content="#0f3d2e">
+  <link rel="canonical" href="https://rihankalal.github.io/portfolio/work/tracebook.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://rihankalal.github.io/portfolio/work/tracebook.html">
+  <meta property="og:title" content="Tracebook · Rihan Kalal">
+  <meta property="og:description" content="Error tracking with incident memory. Hybrid keyword and vector search raised the right-fix-in-top-3 rate from 92% to 100% on 50 test queries.">
+  <meta property="og:image" content="https://rihankalal.github.io/portfolio/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../assets/img/favicon-64.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@500;600&display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/case.css">
+  <script src="../js/page.js" defer></script>
+  <script src="../js/compare.js" defer></script>
+  <script src="../js/footage.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#study">Skip to the case study</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="bar">
+    <a class="bar__name" href="../">Rihan Kalal</a>
+    <nav aria-label="Main">
+      <ul class="bar__nav">
+        <li><a href="../#work">Work</a></li>
+        <li><a href="../#about">About</a></li>
+        <li><a href="../#contact">Contact</a></li>
+        <li><a class="pill pill--solid" href="../assets/Rihan-Kalal-Resume.pdf" target="_blank" rel="noopener">Resume <span aria-hidden="true">↓</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="study" id="study">
+    <a class="study__back" href="../#work"><span aria-hidden="true">←</span> All work</a>
+
+    <header class="study__head">
+      <span class="study__num" aria-hidden="true">03</span>
+      <div>
+        <p class="kicker">AI system · developer tool</p>
+        <h1 class="study__title">Tracebook</h1>
+        <p class="study__sub">Error tracking that remembers how each error was fixed last time.</p>
+      </div>
+    </header>
+
+    <div class="study__body">
+      <dl class="study__meta">
+          <div><dt>Built with</dt><dd>Python, FastAPI, PostgreSQL + pgvector, Streamlit, Docker Compose, GitHub Actions</dd></div>
+          <div><dt>Tested on</dt><dd>50 search queries and 30 labelled error pairs</dd></div>
+      </dl>
+
+      <div class="study__story">
+        <section>
+          <h2 class="kicker">The problem</h2>
+          <p class="study__problem">The same exception keeps coming back, and the fix someone found last month is buried in an old chat thread.</p>
+        </section>
+        <section>
+          <h2 class="kicker">The approach</h2>
+          <p>A pip-installable Python client sends every error to a FastAPI service. Fingerprinting folds repeats into one ticket instead of a hundred. When a new error arrives, keyword search and vector search over past incidents run side by side, and reciprocal rank fusion merges their results into a short list of fixes that worked before.</p>
+          <p>On top of that sit a chatbot that only answers from stored incidents, and a Streamlit dashboard for top errors, regressions and time to resolve.</p>
+        </section>
+      </div>
+
+      <div class="study__evidence">
+        <section>
+          <h2 class="kicker">Before and after</h2>
+          <div class="compare" data-compare>
+            <div class="compare__side compare__side--before">
+              <span class="kicker">Vector search only</span>
+              <span class="compare__value" data-before>92%</span>
+              <span class="compare__label" data-label>of queries had the right fix in the top 3</span>
+            </div>
+            <div class="compare__side compare__side--after">
+              <span class="kicker">Hybrid search</span>
+              <span class="compare__value" data-after>100%</span>
+              <span class="compare__label" data-label>of queries had the right fix in the top 3</span>
+            </div>
+            <span class="compare__handle" aria-hidden="true"></span>
+            <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after hybrid search">
+          </div>
+          <dl class="facts">
+            <div><dt>Queries with no known fix, correctly answered "no match"</dt><dd>100%</dd></div>
+            <div><dt>Repeat errors grouped into the right ticket</dt><dd>90%</dd></div>
+          </dl>
+        </section>
+        <section>
+          <h2 class="kicker">How it's built</h2>
+          <ol class="flow">
+            <li>Python client <span>pip install</span></li>
+            <li>FastAPI service <span>fingerprint, dedupe</span></li>
+            <li class="flow__key">PostgreSQL + pgvector <span>keyword + vector, RRF</span></li>
+            <li>Chatbot and dashboard <span>Streamlit</span></li>
+          </ol>
+        </section>
+      </div>
+    </div>
+
+    <figure class="footage" hidden>
+      <video data-src="../assets/video/tracebook.mp4" data-poster="../assets/video/tracebook.webp" muted loop playsinline preload="none" aria-label="Tracebook dashboard showing grouped errors and suggested fixes"></video>
+      <figcaption>The Tracebook dashboard, recorded live.</figcaption>
+    </figure>
+
+    <nav class="study__nav" aria-label="Case studies">
+      <a href="game-bug-hunt.html"><span aria-hidden="true">←</span> Game Bug Hunt</a>
+      <a class="next" href="phishing.html">Next: Phishing detector <span aria-hidden="true">→</span></a>
+    </nav>
+  </main>
+
+  <footer class="colophon">
+    <p>Rihan Kalal, 2026. <a href="https://github.com/rihankalal/portfolio">Source on GitHub</a>.</p>
+  </footer>
+</body>
+</html>

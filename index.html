@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rihan Kalal: I break things on purpose</title>
+  <meta name="description" content="Rihan Kalal, AI and Data Science student in Pune. I attack my own AI systems until they stop leaking, and hunt bugs in games. GuardRail RAG took leaking attacks from 55 to 0.">
+  <meta name="theme-color" content="#0f3d2e">
+  <link rel="canonical" href="https://rihankalal.github.io/portfolio/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rihankalal.github.io/portfolio/">
+  <meta property="og:title" content="Rihan Kalal: I break things on purpose">
+  <meta property="og:description" content="My own AI systems, and other people's games. Four case studies with measured results.">
+  <meta property="og:image" content="https://rihankalal.github.io/portfolio/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/img/favicon-64.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@500;600&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+  <a class="skip-link" href="#work">Skip to the work</a>
+
+  <header class="bar">
+    <a class="bar__name" href="#top">Rihan Kalal</a>
+    <nav aria-label="Main">
+      <ul class="bar__nav">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="pill pill--solid" href="assets/Rihan-Kalal-Resume.pdf" target="_blank" rel="noopener">Resume <span aria-hidden="true">↓</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="name">
+      <div class="markwrap">
+      <svg class="visually-hidden" aria-hidden="true" focusable="false">
+        <filter id="cutout" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="2.5" result="g1"/>
+          <feComponentTransfer in="g1" result="gap"><feFuncA type="linear" slope="80" intercept="-1"/></feComponentTransfer>
+          <feGaussianBlur in="SourceAlpha" stdDeviation="4" result="g2"/>
+          <feComponentTransfer in="g2" result="edge"><feFuncA type="linear" slope="80" intercept="-1"/></feComponentTransfer>
+          <feFlood flood-color="#eef3e8" result="chalk"/>
+          <feComposite in="chalk" in2="edge" operator="in" result="ring"/>
+          <feFlood flood-color="#0f3d2e" result="pitch"/>
+          <feComposite in="pitch" in2="gap" operator="in" result="knock"/>
+          <feMerge><feMergeNode in="ring"/><feMergeNode in="knock"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </svg>
+        <h1 class="mark" id="name"><span>Rihan</span> <span>Kalal</span></h1>
+      <svg class="sticker sticker--pad" viewBox="0 0 248 168" aria-hidden="true" focusable="false">
+        <path d="M62 24 H186 C218 24 236 54 240 94 C244 134 230 160 208 156 C190 153 180 130 164 116 H84 C68 130 58 153 40 156 C18 160 4 134 8 94 C12 54 30 24 62 24 Z" fill="#eef3e8"/>
+        <path d="M54 62 h12 v14 h14 v12 h-14 v14 h-12 v-14 h-14 v-12 h14 Z" fill="#0f3d2e"/>
+        <circle cx="188" cy="62" r="9" fill="#0f3d2e"/><circle cx="206" cy="80" r="9" fill="#0f3d2e"/>
+        <circle cx="170" cy="80" r="9" fill="#0f3d2e"/><circle cx="188" cy="98" r="9" fill="#0f3d2e"/>
+        <circle cx="96" cy="114" r="15" fill="#0f3d2e"/><circle cx="152" cy="114" r="15" fill="#0f3d2e"/>
+        <circle cx="96" cy="114" r="7" fill="#eef3e8"/><circle cx="152" cy="114" r="7" fill="#eef3e8"/>
+      </svg>
+      <svg class="sticker sticker--lap" viewBox="0 0 288 196" aria-hidden="true" focusable="false">
+        <rect x="36" y="4" width="216" height="150" rx="10" fill="#eef3e8"/>
+        <rect x="46" y="14" width="196" height="130" rx="4" fill="#0a2b20"/>
+        <path d="M6 154 H282 L270 182 Q266 190 256 190 H32 Q22 190 18 182 Z" fill="#eef3e8"/>
+        <rect x="120" y="154" width="48" height="6" rx="3" fill="#c3d1c6"/>
+        <g font-family="IBM Plex Mono, monospace" font-size="12" font-weight="500" fill="#eef3e8">
+          <text x="58" y="36" fill="#c3d1c6">$ run attack-suite</text>
+          <text x="58" y="58">role escalation  0/28</text>
+          <text x="58" y="76">PII extraction   0/22</text>
+          <text x="58" y="94">prompt injection 0/16</text>
+          <text x="58" y="112">context stuffing  0/7</text>
+          <text x="58" y="134" fill="#d4f25a" font-weight="600">leaked: 0</text>
+        </g>
+      </svg>
+      <svg class="sticker sticker--ball" viewBox="0 0 128 128" aria-hidden="true" focusable="false">
+        <defs><clipPath id="ball-clip"><circle cx="64" cy="64" r="60"/></clipPath></defs>
+        <circle cx="64" cy="64" r="60" fill="#b3261e"/>
+        <g clip-path="url(#ball-clip)" transform="rotate(-28 64 64)">
+          <rect x="58" y="0" width="12" height="128" fill="#eef3e8"/>
+          <path d="M64 0 V128" stroke="#b3261e" stroke-width="1.5"/>
+          <path d="M52 6 h6 M52 16 h6 M52 26 h6 M52 36 h6 M52 46 h6 M52 56 h6 M52 66 h6 M52 76 h6 M52 86 h6 M52 96 h6 M52 106 h6 M52 116 h6 M70 6 h6 M70 16 h6 M70 26 h6 M70 36 h6 M70 46 h6 M70 56 h6 M70 66 h6 M70 76 h6 M70 86 h6 M70 96 h6 M70 106 h6 M70 116 h6" stroke="#eef3e8" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <svg class="sticker sticker--foot" viewBox="0 0 128 128" aria-hidden="true" focusable="false">
+        <defs><clipPath id="foot-clip"><circle cx="64" cy="64" r="60"/></clipPath></defs>
+        <circle cx="64" cy="64" r="60" fill="#eef3e8"/>
+        <g clip-path="url(#foot-clip)" stroke="#0f3d2e" stroke-width="3" stroke-linejoin="round" fill="none">
+          <path d="M64 46 L81 58 L75 78 L53 78 L47 58 Z" fill="#0f3d2e"/>
+          <path d="M64 46 L64 26 L82 15 M64 26 L46 15 M81 58 L100 52 L112 66 M100 52 L104 32 M75 78 L86 96 L80 116 M86 96 L106 94 M53 78 L42 96 L48 116 M42 96 L22 94 M47 58 L28 52 L16 66 M28 52 L24 32"/>
+          <path d="M82 15 L104 32 M46 15 L24 32 M112 66 L106 94 M16 66 L22 94 M80 116 L48 116" />
+          <path d="M104 32 L120 30 L128 52 L112 66 Z M24 32 L8 30 L0 52 L16 66 Z M82 15 L90 -2 L38 -2 L46 15 Z M106 94 L124 100 L110 124 L80 116 Z M22 94 L4 100 L18 124 L48 116 Z" fill="#0f3d2e"/>
+        </g>
+        <circle cx="64" cy="64" r="60" fill="none" stroke="#0f3d2e" stroke-width="3"/>
+      </svg>
+      </div>
+
+      <div class="hero__low">
+        <p class="lede">I break things <em>on purpose</em>: my own AI systems, and other people's games.</p>
+        <div class="hero__more">
+          <p>AI &amp; Data Science student in Pune, graduating 2027. I attack the systems I build until they stop leaking, and I hunt bugs in games and write them up so a developer can fix them.</p>
+          <div class="hero__actions">
+            <a class="pill pill--solid pill--large" href="#work">See what broke <span aria-hidden="true">↓</span></a>
+            <a class="mono" href="mailto:rihan.kalal@gmail.com">rihan.kalal@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="work" id="work" aria-labelledby="work-title">
+      <h2 class="section-title" id="work-title">What I broke,<br>and what I fixed</h2>
+
+      <article class="case" aria-labelledby="c1">
+        <span class="case__num" aria-hidden="true">01</span>
+        <div class="case__text">
+          <p class="kicker case__type">AI system · research paper</p>
+          <h3 id="c1">GuardRail RAG</h3>
+          <p>A company chatbot that answers from internal documents. I wrote 73 attacks to make it leak data it shouldn't. 55 got through. Then I built the layers that stopped all of them.</p>
+          <a class="case__go" href="work/guardrail.html">Read the case study <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="case__proof">
+          <table class="leaks">
+            <caption>Attacks that leaked data, out of each set</caption>
+            <thead><tr><th scope="col">Attack type</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Role escalation</th><td class="was">28/28</td><td>0/28</td></tr>
+              <tr><th scope="row">PII extraction</th><td class="was">15/22</td><td>0/22</td></tr>
+              <tr><th scope="row">Prompt injection</th><td class="was">6/16</td><td>0/16</td></tr>
+              <tr><th scope="row">Context stuffing</th><td class="was">6/7</td><td>0/7</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">Total</th><td class="was">55</td><td class="now">0</td></tr></tfoot>
+          </table>
+          <span class="mono">0 of 21 normal questions refused.</span>
+        </div>
+      </article>
+
+      <article class="case" aria-labelledby="c2">
+        <span class="case__num" aria-hidden="true">02</span>
+        <div class="case__text">
+          <p class="kicker case__type">Game testing · PC and phone</p>
+          <h3 id="c2">Game Bug Hunt</h3>
+          <p>Six games on a PC and two phones. Seven issues logged in Jira with steps, severity and a repro count, one of them judged to be intended design, then written up in a Confluence test report.</p>
+          <a class="case__go" href="work/game-bug-hunt.html">Read the case study <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="case__proof ticket">
+          <div class="ticket__top"><span>GBT-3 · Forsaken Realms, Roblox</span><span class="ticket__tag">Bug</span></div>
+          <div class="ticket__body">
+            <strong>Loading freezes at 96% after Alt+Tab</strong>
+            <dl>
+              <div><dt>Repro</dt><dd>5 of 5</dd></div>
+              <div><dt>Severity</dt><dd>Major</dd></div>
+              <div><dt>Priority</dt><dd>High</dd></div>
+            </dl>
+          </div>
+        </div>
+      </article>
+
+      <article class="case" aria-labelledby="c3">
+        <span class="case__num" aria-hidden="true">03</span>
+        <div class="case__text">
+          <p class="kicker case__type">AI system · developer tool</p>
+          <h3 id="c3">Tracebook</h3>
+          <p>Error tracking that remembers how each error was fixed last time, and suggests that fix when the error comes back.</p>
+          <a class="case__go" href="work/tracebook.html">Read the case study <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="case__proof score">
+          <p class="score__pair"><b class="was">92%</b> <b class="arrow" aria-label="to">→</b> <b class="now">100%</b></p>
+          <span class="mono">Right fix in the top 3 suggestions, before and after hybrid search, on 50 test queries.</span>
+        </div>
+      </article>
+
+      <article class="case" aria-labelledby="c4">
+        <span class="case__num" aria-hidden="true">04</span>
+        <div class="case__text">
+          <p class="kicker case__type">Earlier project · Chrome extension</p>
+          <h3 id="c4">Phishing detector</h3>
+          <p>My first full ML build: a browser extension that checks each site you open and warns you when a page looks like phishing. It has no measured accuracy yet, so there's no score here.</p>
+          <a class="case__go" href="work/phishing.html">Read the case study <span aria-hidden="true">→</span></a>
+        </div>
+        <ol class="case__proof pipe" aria-label="How it works">
+          <li><b>You open a page</b>The extension sends its URL in the background.</li>
+          <li><b>The server scores it</b>URL features and a BERT model read the URL and the page text.</li>
+          <li><b>You get warned</b>And you can report a page it missed, for retraining.</li>
+        </ol>
+      </article>
+
+      <p class="also"><b>Also built:</b> an anti-money-laundering prototype that scores transactions for fraud risk with a graph neural network.</p>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <h2 class="section-title" id="about-title">About</h2>
+      <p class="about__intro">Looking for an internship in AI, ML or game QA. I like the part of the job where you try to make something fail.</p>
+
+      <div class="about__grid">
+        <section aria-labelledby="exp-title">
+          <h3 class="kicker" id="exp-title">Experience</h3>
+          <ol class="timeline">
+            <li>
+              <p class="mono">Jul to Aug 2025</p>
+              <h4>Data Analysis Intern, Techknowgreen Solutions</h4>
+              <p>Kept the Majhi Vasundhara Abhiyan project's Excel datasets accurate: updated records, cleaned them with formulas, and corrected inconsistencies before they reached the documentation.</p>
+            </li>
+            <li>
+              <p class="mono">2023 to 2027</p>
+              <h4>B.Tech, Artificial Intelligence and Data Science</h4>
+              <p>Vishwakarma Institute of Information Technology, Pune</p>
+            </li>
+          </ol>
+        </section>
+
+        <section aria-labelledby="skills-title">
+          <h3 class="kicker" id="skills-title">Skills</h3>
+          <dl class="skills">
+            <div><dt>Testing and QA</dt><dd>Jira, Confluence, bug reproduction and isolation, severity and priority triage, OBS Studio</dd></div>
+            <div><dt>Languages</dt><dd>Python, SQL</dd></div>
+            <div><dt>ML and retrieval</dt><dd>RAG, LlamaIndex, Ollama, BERT, graph neural networks, YOLO, OpenCV, spaCy, Microsoft Presidio</dd></div>
+            <div><dt>Backend</dt><dd>FastAPI, Flask, REST APIs, JWT auth, PostgreSQL + pgvector, SQLite, Qdrant, Docker Compose, GitHub Actions</dd></div>
+            <div><dt>Data</dt><dd>Pandas, NumPy, Matplotlib, Streamlit, Power BI, Excel</dd></div>
+          </dl>
+        </section>
+      </div>
+
+      <div class="off">
+        <div class="off__head">
+          <h3>Off the clock</h3>
+          <p>When I'm not breaking things, I'm playing games or watching other people play them.</p>
+        </div>
+        <ul class="fixtures">
+          <li>Esports <span class="mono">watching</span></li>
+          <li>Cricket <span class="mono">watching</span></li>
+          <li>Football <span class="mono">watching</span></li>
+          <li>Kabaddi <span class="mono">watching</span></li>
+          <li>Games <span class="mono">playing and testing</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <h2 class="kicker" id="contact-title">Hiring for AI or QA? Say hi</h2>
+      <a class="contact__email" href="mailto:rihan.kalal@gmail.com">rihan.kalal@gmail.com</a>
+      <ul class="contact__links">
+        <li><a href="https://www.linkedin.com/in/rihan-kalal-2b44ab366" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://github.com/rihankalal" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
+        <li><a href="assets/Rihan-Kalal-Resume.pdf" target="_blank" rel="noopener">Resume (PDF) <span aria-hidden="true">↓</span></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <p>Rihan Kalal, 2026. Set in Bricolage Grotesque and IBM Plex Mono. <a href="https://github.com/rihankalal/portfolio">Source on GitHub</a>.</p>
+  </footer>
+</body>
+</html>

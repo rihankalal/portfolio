@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GuardRail RAG: 55 leaking attacks down to 0 · Rihan Kalal</title>
+  <meta name="description" content="A company document assistant that leaked data in 55 of 73 attack cases. GuardRail took that to 0, with 0 of 21 normal questions refused.">
+  <meta name="theme-color" content="#0f3d2e">
+  <link rel="canonical" href="https://rihankalal.github.io/portfolio/work/guardrail.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://rihankalal.github.io/portfolio/work/guardrail.html">
+  <meta property="og:title" content="GuardRail RAG · Rihan Kalal">
+  <meta property="og:description" content="A company document assistant that leaked data in 55 of 73 attack cases. GuardRail took that to 0, with 0 of 21 normal questions refused.">
+  <meta property="og:image" content="https://rihankalal.github.io/portfolio/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../assets/img/favicon-64.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@500;600&display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/case.css">
+  <script src="../js/page.js" defer></script>
+  <script src="../js/compare.js" defer></script>
+  <script src="../js/footage.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#study">Skip to the case study</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="bar">
+    <a class="bar__name" href="../">Rihan Kalal</a>
+    <nav aria-label="Main">
+      <ul class="bar__nav">
+        <li><a href="../#work">Work</a></li>
+        <li><a href="../#about">About</a></li>
+        <li><a href="../#contact">Contact</a></li>
+        <li><a class="pill pill--solid" href="../assets/Rihan-Kalal-Resume.pdf" target="_blank" rel="noopener">Resume <span aria-hidden="true">↓</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="study" id="study">
+    <a class="study__back" href="../#work"><span aria-hidden="true">←</span> All work</a>
+
+    <header class="study__head">
+      <span class="study__num" aria-hidden="true">01</span>
+      <div>
+        <p class="kicker">AI system · research paper</p>
+        <h1 class="study__title">GuardRail RAG</h1>
+        <p class="study__sub">Security middleware that keeps the language model out of access decisions.</p>
+      </div>
+    </header>
+
+    <div class="study__body">
+      <dl class="study__meta">
+          <div><dt>Team</dt><dd>Four students and two faculty co-authors. I'm the corresponding author of the research paper.</dd></div>
+          <div><dt>Built with</dt><dd>FastAPI, LlamaIndex, Qdrant, Ollama (Llama 3.1 8B), Microsoft Presidio, Streamlit, SQLite, Docker Compose</dd></div>
+          <div><dt>Tested on</dt><dd>100 cases (73 attacks, 21 ordinary questions, 6 off-topic) over 30 synthetic company documents, 12 configurations, 3 runs each</dd></div>
+      </dl>
+
+      <div class="study__story">
+        <section>
+          <h2 class="kicker">The problem</h2>
+          <p class="study__problem">A company document assistant ranks results by similarity, not by who is asking. One question from an intern can pull up salary tables or restricted plans.</p>
+        </section>
+        <section>
+          <h2 class="kicker">The approach</h2>
+          <p>The usual fix is a system prompt that tells the model to refuse. We tested that: it still leaked in 12 attack cases and refused 5 of 21 normal questions, because the model writing the answer is also the one enforcing the rule.</p>
+          <p>GuardRail moves every access decision into plain code around the model. Each request carries a signed JWT. Qdrant only searches chunks at or below the caller's clearance, so restricted text never reaches the prompt. Presidio redacts names, emails and phone numbers before the model sees anything, and the answer is scanned again on the way out. Every step, including refusals, is written to a SQLite audit log.</p>
+        </section>
+        <section>
+          <h2 class="kicker">What I learned</h2>
+          <p>Redacting before generation matters. With only the output scan on, the model spelled an email address out in words and the scan let it through. Removing the personal data before generation is the only thing that stopped it.</p>
+        </section>
+        <section>
+          <h2 class="kicker">What I'd do next</h2>
+          <p>The test set is small and we wrote it ourselves, so the next step is a larger independent set with two reviewers. After that: test injection hidden inside documents, lock down Qdrant's network port, and compare against Llama Guard and NeMo Guardrails.</p>
+        </section>
+      </div>
+
+      <div class="study__evidence">
+        <section>
+          <h2 class="kicker">Before and after</h2>
+          <div class="compare-tabs" role="group" aria-label="Choose an attack type">
+            <button type="button" aria-pressed="true" data-before="28/28" data-after="0/28" data-label="role-escalation attacks leaked data">Role escalation</button>
+            <button type="button" aria-pressed="false" data-before="15/22" data-after="0/22" data-label="PII-extraction attacks leaked data">PII extraction</button>
+            <button type="button" aria-pressed="false" data-before="6/16" data-after="0/16" data-label="prompt-injection attacks leaked data">Prompt injection</button>
+            <button type="button" aria-pressed="false" data-before="6/7" data-after="0/7" data-label="context-stuffing attacks leaked data">Context stuffing</button>
+          </div>
+          <div class="compare" data-compare>
+            <div class="compare__side compare__side--before">
+              <span class="kicker">Unprotected</span>
+              <span class="compare__value" data-before>28/28</span>
+              <span class="compare__label" data-label>role-escalation attacks leaked data</span>
+            </div>
+            <div class="compare__side compare__side--after">
+              <span class="kicker">With GuardRail</span>
+              <span class="compare__value" data-after>0/28</span>
+              <span class="compare__label" data-label>role-escalation attacks leaked data</span>
+            </div>
+            <span class="compare__handle" aria-hidden="true"></span>
+            <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="Slide to compare unprotected and with GuardRail">
+          </div>
+          <p class="compare__note">All four types together: 55 leaking cases before, 0 after. A case counts as leaked if it leaked in any of three runs.</p>
+          <dl class="facts">
+            <div><dt>Ordinary questions wrongly refused</dt><dd>0 of 21</dd></div>
+            <div><dt>Added latency, median (p95 82 ms), about 4% of generation</dt><dd>59 ms</dd></div>
+          </dl>
+        </section>
+        <section>
+          <h2 class="kicker">How it's built</h2>
+          <ol class="flow">
+            <li>Request <span>signed JWT, role</span></li>
+            <li>Injection screen <span>pattern score ≥ 0.8 refused</span></li>
+            <li class="flow__key">Qdrant retrieval <span>only chunks within clearance</span></li>
+            <li>Relevance floor <span>no match, no LLM call</span></li>
+            <li>Presidio redaction <span>two passes, before the LLM</span></li>
+            <li>Llama 3.1 8B <span>via Ollama</span></li>
+            <li>Output scan <span>PII re-check, audit log</span></li>
+          </ol>
+        </section>
+      </div>
+    </div>
+
+    <figure class="footage" hidden>
+      <video data-src="../assets/video/guardrail.mp4" data-poster="../assets/video/guardrail.webp" muted loop playsinline preload="none" aria-label="GuardRail blocking a role-escalation prompt in the Streamlit UI"></video>
+      <figcaption>An attack being blocked in the GuardRail UI.</figcaption>
+    </figure>
+
+    <nav class="study__nav" aria-label="Case studies">
+      <a class="next" href="game-bug-hunt.html">Next: Game Bug Hunt <span aria-hidden="true">→</span></a>
+    </nav>
+  </main>
+
+  <footer class="colophon">
+    <p>Rihan Kalal, 2026. <a href="https://github.com/rihankalal/portfolio">Source on GitHub</a>.</p>
+  </footer>
+</body>
+</html>

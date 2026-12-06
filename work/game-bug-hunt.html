@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game Bug Hunt: six games, every bug reproducible · Rihan Kalal</title>
+  <meta name="description" content="Game testing across Roblox, Steam, Minecraft and Goat Simulator: 7 issues in Jira with steps, severity, priority and a repro count, and one judged to be intended design.">
+  <meta name="theme-color" content="#0f3d2e">
+  <link rel="canonical" href="https://rihankalal.github.io/portfolio/work/game-bug-hunt.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://rihankalal.github.io/portfolio/work/game-bug-hunt.html">
+  <meta property="og:title" content="Game Bug Hunt · Rihan Kalal">
+  <meta property="og:description" content="Game testing across Roblox, Steam, Minecraft and Goat Simulator: 7 issues in Jira with steps, severity, priority and a repro count, and one judged to be intended design.">
+  <meta property="og:image" content="https://rihankalal.github.io/portfolio/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../assets/img/favicon-64.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@500;600&display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/case.css">
+  <script src="../js/page.js" defer></script>
+  <script src="../js/footage.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#study">Skip to the case study</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="bar">
+    <a class="bar__name" href="../">Rihan Kalal</a>
+    <nav aria-label="Main">
+      <ul class="bar__nav">
+        <li><a href="../#work">Work</a></li>
+        <li><a href="../#about">About</a></li>
+        <li><a href="../#contact">Contact</a></li>
+        <li><a class="pill pill--solid" href="../assets/Rihan-Kalal-Resume.pdf" target="_blank" rel="noopener">Resume <span aria-hidden="true">↓</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="study" id="study">
+    <a class="study__back" href="../#work"><span aria-hidden="true">←</span> All work</a>
+
+    <header class="study__head">
+      <span class="study__num" aria-hidden="true">02</span>
+      <div>
+        <p class="kicker">Game testing · Nov to Dec 2026</p>
+        <h1 class="study__title">Game Bug Hunt</h1>
+        <p class="study__sub">Six games on a PC and two phones. Every bug was written so a developer can make it happen again.</p>
+      </div>
+    </header>
+
+    <div class="study__body">
+      <dl class="study__meta">
+          <div><dt>Team</dt><dd>Three students from VIIT, as a game-tester selection task for Zensar</dd></div>
+          <div><dt>Games</dt><dd>Roblox (Forsaken Realms, Fish a Pirate, Steal the Egg), the Moonwright demo on Steam, Minecraft Bedrock and Goat Simulator on phone</dd></div>
+          <div><dt>Devices</dt><dd>Windows 11 laptop with an RTX 3050, and two OnePlus phones</dd></div>
+          <div><dt>Tools</dt><dd>Jira, Confluence, OBS Studio, phone screen recorder</dd></div>
+          <div><dt>Output</dt><dd>7 Jira issues, a Confluence test report and a short story video of the findings</dd></div>
+      </dl>
+
+      <div class="study__story">
+        <section>
+          <h2 class="kicker">The problem</h2>
+          <p class="study__problem">A bug report is only useful if the developer can make the bug happen again. "It glitched once" gets closed. Exact steps, expected against actual, and a repro count get fixed.</p>
+        </section>
+        <section>
+          <h2 class="kicker">The approach</h2>
+          <p>We had no testing background, so we learned the bug life cycle, Jira and Confluence while doing it. For each game we first played it normally, then did what real players do but developers may not expect: switching windows while loading, pressing Esc at odd moments, changing camera settings, and touching objects that weren't meant to be touched.</p>
+          <p>Every bug was repeated five times and the count recorded. Each Jira issue has steps, expected and actual results, a repro count, the device it happened on, severity and priority, plus a screen recording. Then we tried the same steps in a second game, to find out where the bug really lives.</p>
+        </section>
+        <section>
+          <h2 class="kicker">What I learned</h2>
+          <p>Testing a second game shows where a bug lives. Other Roblox games loaded fine after the same window switch, so the 96% hang belongs to Forsaken Realms. The pop-up bug showed up in two games, so it points to Roblox itself.</p>
+          <p>Severity and priority are different questions. The 96% hang and the Moonwright soft-lock are both Major, but every player hits the hang, so it is High priority and the soft-lock is Medium.</p>
+          <p>Not everything weird is a bug. Goat Simulator is chaotic on purpose, so we judged the cement-mixer glitch against the game's own promise and closed it as works as designed.</p>
+        </section>
+        <section>
+          <h2 class="kicker">What I'd do next</h2>
+          <p>Fill in the missing device details on the Minecraft ticket, retest the rare texture bug (2 out of 10) on the second phone to narrow down the cause, and try the pop-up bug in an empty Roblox place to confirm it comes from Roblox and not from each game.</p>
+        </section>
+      </div>
+
+      <div class="study__evidence">
+        <section>
+          <h2 class="kicker">Key finds</h2>
+          <div class="tickets">
+            <div class="ticket">
+              <div class="ticket__top"><span>GBT-3 · Forsaken Realms, Roblox</span><span class="ticket__tag">Major</span></div>
+              <div class="ticket__body">
+                <strong>Loading freezes at 96% after Alt+Tab</strong>
+                <p class="ticket__note">Skip does nothing; the only way in is to relaunch the app. Other Roblox games load fine after the same switch.</p>
+                <dl>
+                  <div><dt>Repro</dt><dd>5 of 5</dd></div>
+                  <div><dt>Severity</dt><dd>Major</dd></div>
+                  <div><dt>Priority</dt><dd>High</dd></div>
+                </dl>
+              </div>
+              <figure class="footage footage--ticket">
+                <video data-src="../assets/video/game-bug-hunt.mp4" data-poster="../assets/video/game-bug-hunt.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="Forsaken Realms stuck on its loading screen at 96% after switching windows"></video>
+                <figcaption>Recorded with OBS. The bar stops at 96% and Skip does nothing.</figcaption>
+              </figure>
+            </div>
+            <div class="ticket">
+              <div class="ticket__top"><span>GBT-2 · Minecraft Bedrock</span><span class="ticket__tag">Major</span></div>
+              <div class="ticket__body">
+                <strong>A piston and a trapdoor let the camera see through the ground</strong>
+                <p class="ticket__note">Works like x-ray vision: players could use it to find diamonds, mineshafts and spawners.</p>
+                <dl>
+                  <div><dt>Repro</dt><dd>5 of 5</dd></div>
+                  <div><dt>Severity</dt><dd>Major</dd></div>
+                  <div><dt>Priority</dt><dd>Medium</dd></div>
+                </dl>
+              </div>
+              <figure class="footage footage--ticket">
+                <video data-src="../assets/video/minecraft-xray.mp4" data-poster="../assets/video/minecraft-xray.webp" width="960" height="432" muted loop playsinline preload="none" aria-label="Minecraft camera passing through the ground after a piston pushes a trapdoor"></video>
+                <figcaption>Recorded on a OnePlus phone. The camera ends up under the terrain.</figcaption>
+              </figure>
+            </div>
+            <div class="ticket">
+              <div class="ticket__top"><span>GBT-9 · Fish a Pirate, Steal the Egg</span><span class="ticket__tag">Moderate</span></div>
+              <div class="ticket__body">
+                <strong>Shop pop-ups can't be closed while Camera Toggle is on</strong>
+                <p class="ticket__note">The cursor stays locked, so the close button can't be clicked.</p>
+                <dl>
+                  <div><dt>Repro</dt><dd>5 of 5</dd></div>
+                  <div><dt>Confirmed in</dt><dd>2 games</dd></div>
+                </dl>
+              </div>
+              <figure class="footage footage--ticket">
+                <video data-src="../assets/video/camera-toggle.mp4" data-poster="../assets/video/camera-toggle.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="A Roblox shop pop-up that cannot be closed while Camera Toggle is on"></video>
+                <figcaption>Fish a Pirate. Names of other players are blurred.</figcaption>
+              </figure>
+            </div>
+            <div class="ticket">
+              <div class="ticket__top"><span>GBT-4 · Moonwright demo, Steam</span><span class="ticket__tag">Major</span></div>
+              <div class="ticket__body">
+                <strong>Esc during a tutorial tip soft-locks the game</strong>
+                <p class="ticket__note">The menu shows only Save &amp; Exit and Report Bug, and neither responds, so the only way out is to quit. I reported it to the developer on Reddit.</p>
+                <dl>
+                  <div><dt>Repro</dt><dd>1 of 5</dd></div>
+                  <div><dt>Severity</dt><dd>Major</dd></div>
+                  <div><dt>Priority</dt><dd>Medium</dd></div>
+                </dl>
+              </div>
+              <figure class="proof">
+                <a href="../assets/img/moonwright-reddit.webp"><img src="../assets/img/moonwright-reddit.webp" width="1460" height="528" loading="lazy" decoding="async" alt="Reddit chat: my bug report with a screenshot of the stuck menu, and the developer replying: Hm, interesting. Usernames blurred."></a>
+                <figcaption>My report to the developer, and their reply. Usernames blurred. Select the image to open it full size.</figcaption>
+              </figure>
+            </div>
+          </div>
+          <dl class="facts">
+            <div><dt>Games tested</dt><dd>6</dd></div>
+            <div><dt>Issues logged in Jira, one closed as works as designed</dt><dd>7</dd></div>
+          </dl>
+        </section>
+        <section>
+          <h2 class="kicker">The bug life cycle in Jira</h2>
+          <ol class="flow">
+            <li>To Do <span>logged</span></li>
+            <li>In Progress <span>being worked on</span></li>
+            <li>In Review <span>under review</span></li>
+            <li>Retest <span>checked again</span></li>
+            <li>Done <span>fixed, or closed as designed</span></li>
+          </ol>
+        </section>
+      </div>
+    </div>
+
+    <nav class="study__nav" aria-label="Case studies">
+      <a href="guardrail.html"><span aria-hidden="true">←</span> GuardRail RAG</a>
+      <a class="next" href="tracebook.html">Next: Tracebook <span aria-hidden="true">→</span></a>
+    </nav>
+  </main>
+
+  <footer class="colophon">
+    <p>Rihan Kalal, 2026. <a href="https://github.com/rihankalal/portfolio">Source on GitHub</a>.</p>
+  </footer>
+</body>
+</html>

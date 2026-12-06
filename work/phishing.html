@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phishing detector: a BERT model in a Chrome extension · Rihan Kalal</title>
+  <meta name="description" content="An earlier project: a Chrome extension that scores each page with URL features and a BERT model and warns about phishing.">
+  <meta name="theme-color" content="#0f3d2e">
+  <link rel="canonical" href="https://rihankalal.github.io/portfolio/work/phishing.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://rihankalal.github.io/portfolio/work/phishing.html">
+  <meta property="og:title" content="Phishing detector · Rihan Kalal">
+  <meta property="og:description" content="An earlier project: a Chrome extension that scores each page with URL features and a BERT model and warns about phishing.">
+  <meta property="og:image" content="https://rihankalal.github.io/portfolio/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../assets/img/favicon-64.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@500;600&display=swap">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/case.css">
+  <script src="../js/page.js" defer></script>
+  <script src="../js/footage.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#study">Skip to the case study</a>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header class="bar">
+    <a class="bar__name" href="../">Rihan Kalal</a>
+    <nav aria-label="Main">
+      <ul class="bar__nav">
+        <li><a href="../#work">Work</a></li>
+        <li><a href="../#about">About</a></li>
+        <li><a href="../#contact">Contact</a></li>
+        <li><a class="pill pill--solid" href="../assets/Rihan-Kalal-Resume.pdf" target="_blank" rel="noopener">Resume <span aria-hidden="true">↓</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="study" id="study">
+    <a class="study__back" href="../#work"><span aria-hidden="true">←</span> All work</a>
+
+    <header class="study__head">
+      <span class="study__num" aria-hidden="true">04</span>
+      <div>
+        <p class="kicker">Earlier project · Chrome extension</p>
+        <h1 class="study__title">Phishing detector</h1>
+        <p class="study__sub">A Chrome extension that checks the sites you visit and warns you when a page looks like phishing.</p>
+      </div>
+    </header>
+
+    <div class="study__body">
+      <dl class="study__meta">
+          <div><dt>Built with</dt><dd>Chrome extension (Manifest V3, JavaScript), Python API, scikit-learn, TensorFlow, BERT</dd></div>
+          <div><dt>Target</dt><dd>A verdict within 2 seconds, Chrome 115+, no personal data stored</dd></div>
+          <div><dt>Documented</dt><dd>Requirements spec, low-level design and functional test cases</dd></div>
+          <div><dt>Result</dt><dd>No measured accuracy yet.</dd></div>
+      </dl>
+
+      <div class="study__story">
+        <section>
+          <h2 class="kicker">The problem</h2>
+          <p class="study__problem">Phishing pages are built to look legitimate, and a blocklist only knows about the attacks it has already seen.</p>
+        </section>
+        <section>
+          <h2 class="kicker">The approach</h2>
+          <p>A background script in the extension captures each URL and sends it to a <code>/predict</code> endpoint. The model looks at URL features such as length, special characters and domain trust, and a BERT model reads the page text. The verdict comes back as a phishing or safe label, and the popup shows an alert if needed.</p>
+          <p>Users can flag a site the model missed. Those reports go to a <code>/report</code> endpoint and are logged so the model can be retrained on new examples.</p>
+        </section>
+      </div>
+
+      <div class="study__evidence">
+        <section>
+          <h2 class="kicker">How it's built</h2>
+          <ol class="flow">
+            <li>background.js <span>captures the URL</span></li>
+            <li>POST /predict <span>Python API</span></li>
+            <li class="flow__key">URL features + BERT <span>phishing or safe</span></li>
+            <li>popup.html <span>alert in the browser</span></li>
+            <li>POST /report <span>user reports, for retraining</span></li>
+          </ol>
+        </section>
+      </div>
+    </div>
+
+    <figure class="footage" hidden>
+      <video data-src="../assets/video/phishing.mp4" data-poster="../assets/video/phishing.webp" muted loop playsinline preload="none" aria-label="The extension flagging a phishing page"></video>
+      <figcaption>The extension flagging a test phishing page.</figcaption>
+    </figure>
+
+    <nav class="study__nav" aria-label="Case studies">
+      <a href="tracebook.html"><span aria-hidden="true">←</span> Tracebook</a>
+      <a class="next" href="../#work">Back to all work <span aria-hidden="true">↑</span></a>
+    </nav>
+  </main>
+
+  <footer class="colophon">
+    <p>Rihan Kalal, 2026. <a href="https://github.com/rihankalal/portfolio">Source on GitHub</a>.</p>
+  </footer>
+</body>
+</html>
