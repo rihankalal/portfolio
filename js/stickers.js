@@ -38,13 +38,19 @@
       pinned = btn;
     });
     if (canHover) {
-      btn.addEventListener("pointerenter", () => { if (!pinned) open(btn); });
-      btn.addEventListener("pointerleave", () => { if (!pinned) close(btn); });
+      const card = cardOf(btn);
+      let timer;
+      const later = () => { timer = setTimeout(() => { if (!pinned) close(btn); }, 150); };
+      const keep = () => clearTimeout(timer);
+      btn.addEventListener("pointerenter", () => { keep(); if (!pinned) open(btn); });
+      btn.addEventListener("pointerleave", later);
+      card.addEventListener("pointerenter", keep);
+      card.addEventListener("pointerleave", later);
     }
   });
 
   document.addEventListener("click", (e) => {
-    if (pinned && !pinned.contains(e.target)) close(pinned);
+    if (pinned && !pinned.contains(e.target) && !cardOf(pinned).contains(e.target)) close(pinned);
   });
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
