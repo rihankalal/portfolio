@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tracebook: the right past fix in the top 3, every time · Rihan Kalal</title>
-  <meta name="description" content="Error tracking with incident memory. Hybrid keyword and vector search raised the right-fix-in-top-3 rate from 92% to 100% on 50 test queries.">
+  <title>Tracebook: error tracking that remembers past fixes · Rihan Kalal</title>
+  <meta name="description" content="A self-hosted error tracker with a memory. Hybrid keyword and vector search raised hit rate at 3 from 92% to 100% on 40 queries, and it declined all 10 queries with no good match.">
   <meta name="theme-color" content="#0f3d2e">
   <link rel="canonical" href="https://rihankalal.github.io/portfolio/work/tracebook.html">
 
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://rihankalal.github.io/portfolio/work/tracebook.html">
   <meta property="og:title" content="Tracebook · Rihan Kalal">
-  <meta property="og:description" content="Error tracking with incident memory. Hybrid keyword and vector search raised the right-fix-in-top-3 rate from 92% to 100% on 50 test queries.">
+  <meta property="og:description" content="A self-hosted error tracker with a memory. Hybrid keyword and vector search raised hit rate at 3 from 92% to 100% on 40 queries, and it declined all 10 queries with no good match.">
   <meta property="og:image" content="https://rihankalal.github.io/portfolio/assets/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -54,25 +54,38 @@
       <div>
         <p class="kicker">AI system · developer tool</p>
         <h1 class="study__title">Tracebook</h1>
-        <p class="study__sub">Error tracking that remembers how each error was fixed last time.</p>
+        <p class="study__sub">Error tracking with a memory: every bug becomes one ticket, and it tells you how you fixed similar bugs before.</p>
       </div>
     </header>
 
     <div class="study__body">
       <dl class="study__meta">
-          <div><dt>Built with</dt><dd>Python, FastAPI, PostgreSQL + pgvector, Streamlit, Docker Compose, GitHub Actions</dd></div>
-          <div><dt>Tested on</dt><dd>50 search queries and 30 labelled error pairs</dd></div>
+          <div><dt>Role</dt><dd>Solo project: design, backend, retrieval, evaluation, dashboard and DevOps</dd></div>
+          <div><dt>Built with</dt><dd>Python, FastAPI, PostgreSQL with pgvector, sentence-transformers, Ollama, Streamlit, Docker Compose, GitHub Actions</dd></div>
+          <div><dt>Tested on</dt><dd>50 search queries against 50 seed tickets (40 with a correct ticket, 10 with none) and 30 labelled traceback pairs</dd></div>
+          <div><dt>Runs</dt><dd>Locally with docker compose up. Not deployed.</dd></div>
       </dl>
 
       <div class="study__story">
         <section>
           <h2 class="kicker">The problem</h2>
-          <p class="study__problem">The same exception keeps coming back, and the fix someone found last month is buried in an old chat thread.</p>
+          <p class="study__problem">Every project throws errors, and the fixes end up lost in terminal scrollback, so the same bug gets debugged from scratch twice. Error trackers group crashes and ticketing tools record fixes, but neither answers "how did we fix this last time?"</p>
         </section>
         <section>
           <h2 class="kicker">The approach</h2>
-          <p>A pip-installable Python client sends every error to a FastAPI service. Fingerprinting folds repeats into one ticket instead of a hundred. When a new error arrives, keyword search and vector search over past incidents run side by side, and reciprocal rank fusion merges their results into a short list of fixes that worked before.</p>
-          <p>On top of that sit a chatbot that only answers from stored incidents, and a Streamlit dashboard for top errors, regressions and time to resolve.</p>
+          <p>One <code>init()</code> call in any Python project reports uncaught exceptions, tracked functions and error logs. The client sends from a background thread, never raises into the host app, and scrubs secrets before anything leaves the process.</p>
+          <p>Each error is fingerprinted from its exception type, the frames of your own code and the line that raised, never line numbers, so repeats become one ticket. A ticket can't be resolved without a root cause and a fix, and a fixed bug that comes back reopens as a flagged regression.</p>
+          <p>Every new ticket is matched against resolved ones: PostgreSQL full-text and pgvector results merged with reciprocal rank fusion, plus a confidence score that lets it say "no good match" instead of guessing. A chatbot answers questions from your own tickets and cites them, with the model running locally and stats questions answered by fixed read-only queries, never model-written SQL.</p>
+        </section>
+        <section>
+          <h2 class="kicker">What I learned</h2>
+          <p>Error text is full of exact tokens, like exception names and module paths, that embeddings blur together. Vector search alone ranked well but accepted half the no-match queries. Mixing in keyword search made "no good match" reliable.</p>
+          <p>Measure before tuning. The confidence threshold (0.45 down to 0.35, since the highest no-match query scored 0.29), the embedding model and the query cleaning were all decided from the evaluation, not by feel.</p>
+          <p>Keeping the language model on a short leash, with fixed queries, redaction and citation checks, matters more than the model's size.</p>
+        </section>
+        <section>
+          <h2 class="kicker">A note on the numbers</h2>
+          <p>The evaluation is small and I wrote it myself, so the comparison between keyword, vector and hybrid search matters more than the absolute numbers. One command regenerates every number on this page.</p>
         </section>
       </div>
 
@@ -81,38 +94,49 @@
           <h2 class="kicker">Before and after</h2>
           <div class="compare" data-compare>
             <div class="compare__side compare__side--before">
-              <span class="kicker">Vector search only</span>
+              <span class="kicker">Keyword search only</span>
               <span class="compare__value" data-before>92%</span>
-              <span class="compare__label" data-label>of queries had the right fix in the top 3</span>
+              <span class="compare__label" data-label>of 40 queries had the right ticket in the top 3</span>
             </div>
             <div class="compare__side compare__side--after">
               <span class="kicker">Hybrid search</span>
               <span class="compare__value" data-after>100%</span>
-              <span class="compare__label" data-label>of queries had the right fix in the top 3</span>
+              <span class="compare__label" data-label>of 40 queries had the right ticket in the top 3</span>
             </div>
             <span class="compare__handle" aria-hidden="true"></span>
-            <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after hybrid search">
+            <input class="compare__range" type="range" min="0" max="100" value="50" aria-label="Slide to compare keyword search with hybrid search">
           </div>
           <dl class="facts">
-            <div><dt>Queries with no known fix, correctly answered "no match"</dt><dd>100%</dd></div>
-            <div><dt>Repeat errors grouped into the right ticket</dt><dd>90%</dd></div>
+            <div><dt>Queries with no good match that it declined (vector search alone: 5 of 10)</dt><dd>10 of 10</dd></div>
+            <div><dt>Labelled traceback pairs grouped correctly</dt><dd>27 of 30</dd></div>
+            <div><dt>Error events from the demo project, folded into tickets</dt><dd>15 → 9</dd></div>
+            <div><dt>Tests run against real Postgres on every push</dt><dd>170+</dd></div>
           </dl>
+        </section>
+        <section>
+          <h2 class="kicker">A ticket's life</h2>
+          <ol class="flow">
+            <li>New <span>first seen</span></li>
+            <li>Investigating <span>someone is on it</span></li>
+            <li class="flow__key">Resolved <span>root cause and fix required</span></li>
+            <li>Closed <span>done, reopens if it comes back</span></li>
+          </ol>
         </section>
         <section>
           <h2 class="kicker">How it's built</h2>
           <ol class="flow">
-            <li>Python client <span>pip install</span></li>
-            <li>FastAPI service <span>fingerprint, dedupe</span></li>
-            <li class="flow__key">PostgreSQL + pgvector <span>keyword + vector, RRF</span></li>
-            <li>Chatbot and dashboard <span>Streamlit</span></li>
+            <li>Python client <span>pip install, scrubs secrets</span></li>
+            <li>FastAPI service <span>fingerprint and dedupe in about 4 ms</span></li>
+            <li class="flow__key">PostgreSQL + pgvector <span>full-text + vector, RRF</span></li>
+            <li>Chatbot and dashboard <span>local model, Streamlit</span></li>
           </ol>
         </section>
       </div>
     </div>
 
-    <figure class="footage" hidden>
-      <video data-src="../assets/video/tracebook.mp4" data-poster="../assets/video/tracebook.webp" muted loop playsinline preload="none" aria-label="Tracebook dashboard showing grouped errors and suggested fixes"></video>
-      <figcaption>The Tracebook dashboard, recorded live.</figcaption>
+    <figure class="footage">
+      <video data-src="../assets/video/tracebook.mp4" data-poster="../assets/video/tracebook.webp" muted loop playsinline preload="none" aria-label="Tracebook demo: a crash becomes a ticket, and a question about a past CUDA error returns the fixes from earlier tickets"></video>
+      <figcaption>From the demo: a crash, its ticket, and the past fixes it finds.</figcaption>
     </figure>
 
     <nav class="study__nav" aria-label="Case studies">
